@@ -47,9 +47,9 @@ import org.wpilib.util.struct.Struct;
 public class PhotonPipelineResultSerde implements PacketSerde<PhotonPipelineResult> {
 
     @Override
-    public final String getInterfaceUUID() { return "fd353b11f3a818e9c5b457c7dc5a8f5c"; }
+    public final String getInterfaceUUID() { return "6bb0042cd3e491e35c6d2a232bf7fbf0"; }
     @Override
-    public final String getSchema() { return "PhotonPipelineMetadata:5231116d7f87ff560e6aa5263d0eee02 metadata;PhotonTrackedTarget:cc6dbb5c5c1e0fa808108019b20863f1 targets[?];optional MultiTargetPNPResult:541096947e9f3ca2d3f425ff7b04aa7b multitagResult;"; }
+    public final String getSchema() { return "PhotonPipelineMetadata:5231116d7f87ff560e6aa5263d0eee02 metadata;PhotonTrackedTarget:cc6dbb5c5c1e0fa808108019b20863f1 targets[?];optional MultiTargetPNPResult:541096947e9f3ca2d3f425ff7b04aa7b multitagResult;bool isAprilTagPipeline;"; }
     @Override
     public final String getTypeName() { return "PhotonPipelineResult"; }
 
@@ -68,6 +68,9 @@ public class PhotonPipelineResultSerde implements PacketSerde<PhotonPipelineResu
 
         // multitagResult is optional! it better not be a VLA too
         packet.encodeOptionalImpl(value.multitagResult,MultiTargetPNPResult.photonStruct::pack);
+
+        // field isAprilTagPipeline is of intrinsic type bool
+        packet.encode(value.isAprilTagPipeline);
     }
 
     @Override
@@ -83,13 +86,16 @@ public class PhotonPipelineResultSerde implements PacketSerde<PhotonPipelineResu
         // multitagResult is optional! it better not be a VLA too
         ret.multitagResult = packet.decodeOptionalImpl(MultiTargetPNPResult.photonStruct::unpack);
 
+        // isAprilTagPipeline is of intrinsic type bool
+        ret.isAprilTagPipeline = packet.decodeBoolean();
+
         return ret;
     }
 
     @Override
     public PacketSerde<?>[] getNestedPhotonMessages() {
         return new PacketSerde<?>[] {
-            PhotonTrackedTarget.photonStruct,PhotonPipelineMetadata.photonStruct,MultiTargetPNPResult.photonStruct
+            MultiTargetPNPResult.photonStruct,PhotonPipelineMetadata.photonStruct,PhotonTrackedTarget.photonStruct
         };
     }
 

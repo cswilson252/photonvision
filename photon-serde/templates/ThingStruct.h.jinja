@@ -35,7 +35,7 @@ namespace photon {
 
 struct {{ name }}_PhotonStruct {
   {% for field in fields -%}
-  {{ field | get_cpp_qualified_name }} {{ field.name }};
+  {{ field | get_cpp_qualified_name }} {{ field.name }}{% if field.default is defined %} = {{ field.default|string|lower }}{% endif %};
   {%- if not loop.last %}
   {% endif -%}
 {% endfor %}

@@ -36,6 +36,7 @@ public class CVPipelineResult implements Releasable {
     public final Frame inputAndOutputFrame;
     public Optional<MultiTargetPNPResult> multiTagResult;
     public final List<String> objectDetectionClassNames;
+    public final boolean isAprilTagPipeline;
 
     public CVPipelineResult(
             long sequenceID,
@@ -74,12 +75,25 @@ public class CVPipelineResult implements Releasable {
             Optional<MultiTargetPNPResult> multiTagResult,
             Frame inputFrame,
             List<String> classNames) {
+        this(sequenceID, processingNanos, fps, targets, multiTagResult, inputFrame, classNames, false);
+    }
+
+    public CVPipelineResult(
+            long sequenceID,
+            double processingNanos,
+            double fps,
+            List<TrackedTarget> targets,
+            Optional<MultiTargetPNPResult> multiTagResult,
+            Frame inputFrame,
+            List<String> classNames,
+            boolean isAprilTagPipeline) {
         this.sequenceID = sequenceID;
         this.processingNanos = processingNanos;
         this.fps = fps;
         this.targets = targets != null ? targets : Collections.emptyList();
         this.multiTagResult = multiTagResult;
         this.objectDetectionClassNames = classNames;
+        this.isAprilTagPipeline = isAprilTagPipeline;
 
         this.inputAndOutputFrame = inputFrame;
     }

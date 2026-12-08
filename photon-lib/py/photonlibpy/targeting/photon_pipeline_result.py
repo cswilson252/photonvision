@@ -34,6 +34,7 @@ class PhotonPipelineResult:
     # an arbitrary timebase. This is not true in C++ or Java.
     metadata: PhotonPipelineMetadata = field(default_factory=PhotonPipelineMetadata)
     multitagResult: MultiTargetPNPResult | None = None
+    isAprilTagPipeline: bool = False
 
     def getLatencyMillis(self) -> float:
         return (

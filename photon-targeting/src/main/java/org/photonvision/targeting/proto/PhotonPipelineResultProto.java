@@ -52,7 +52,8 @@ public class PhotonPipelineResultProto
                 PhotonTrackedTarget.proto.unpack(msg.getTargets()),
                 msg.hasMultiTargetResult()
                         ? Optional.of(MultiTargetPNPResult.proto.unpack(msg.getMultiTargetResult()))
-                        : Optional.empty());
+                        : Optional.empty(),
+                msg.getIsAprilTagPipeline());
     }
 
     @Override
@@ -70,5 +71,6 @@ public class PhotonPipelineResultProto
         msg.setCaptureTimestampNanos(value.metadata.getCaptureTimestampNanos());
         msg.setNtPublishTimestampNanos(value.metadata.getPublishTimestampNanos());
         msg.setTimeSinceLastPongNanos(value.metadata.timeSinceLastPong);
+        msg.setIsAprilTagPipeline(value.isAprilTagPipeline);
     }
 }

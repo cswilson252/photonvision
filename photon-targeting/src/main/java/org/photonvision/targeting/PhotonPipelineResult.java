@@ -40,6 +40,9 @@ public class PhotonPipelineResult
     /** The multitag result, if using an AprilTag pipeline with Multi-Target Estimation enabled. */
     public Optional<MultiTargetPNPResult> multitagResult;
 
+    /** Whether this result came from an AprilTag pipeline. */
+    public boolean isAprilTagPipeline;
+
     /** Constructs an empty pipeline result. */
     public PhotonPipelineResult() {
         this(new PhotonPipelineMetadata(), List.of(), Optional.empty());
@@ -91,20 +94,41 @@ public class PhotonPipelineResult
             long timeSinceLastPong,
             List<PhotonTrackedTarget> targets,
             Optional<MultiTargetPNPResult> result) {
+        this(sequenceID, captureTimestamp, publishTimestamp, timeSinceLastPong, targets, result, false);
+    }
+
+    public PhotonPipelineResult(
+            long sequenceID,
+            long captureTimestamp,
+            long publishTimestamp,
+            long timeSinceLastPong,
+            List<PhotonTrackedTarget> targets,
+            Optional<MultiTargetPNPResult> result,
+            boolean isAprilTagPipeline) {
         this(
                 new PhotonPipelineMetadata(
                         captureTimestamp, publishTimestamp, sequenceID, timeSinceLastPong),
                 targets,
-                result);
+                result,
+                isAprilTagPipeline);
     }
 
     public PhotonPipelineResult(
             PhotonPipelineMetadata metadata,
             List<PhotonTrackedTarget> targets,
             Optional<MultiTargetPNPResult> result) {
+        this(metadata, targets, result, false);
+    }
+
+    public PhotonPipelineResult(
+            PhotonPipelineMetadata metadata,
+            List<PhotonTrackedTarget> targets,
+            Optional<MultiTargetPNPResult> result,
+            boolean isAprilTagPipeline) {
         this.metadata = metadata;
         this.targets.addAll(targets);
         this.multitagResult = result;
+        this.isAprilTagPipeline = isAprilTagPipeline;
     }
 
     /**
@@ -124,9 +148,15 @@ public class PhotonPipelineResult
      * Returns the best target in this pipeline result. If there are no targets, this method will
      * return null. The best target is determined by the target sort mode in the PhotonVision UI.
      *
+     * @throws UnsupportedOperationException if this result came from an AprilTag pipeline
+     *
      * @return The best target of the pipeline result.
      */
     public PhotonTrackedTarget getBestTarget() {
+        if (isAprilTagPipeline) {
+            throw new UnsupportedOperationException(
+                    "getBestTarget() is not supported for AprilTag pipelines. Use getTargets() instead.");
+        }
         if (!hasTargets() && !HAS_WARNED) {
             String errStr =
                     "This PhotonPipelineResult object has no targets associated with it! Please check hasTargets() "
@@ -189,6 +219,8 @@ public class PhotonPipelineResult
                 + targets
                 + ", multitagResult="
                 + multitagResult
+                + ", isAprilTagPipeline="
+                + isAprilTagPipeline
                 + "]";
     }
 
@@ -199,6 +231,7 @@ public class PhotonPipelineResult
         result = prime * result + ((metadata == null) ? 0 : metadata.hashCode());
         result = prime * result + ((targets == null) ? 0 : targets.hashCode());
         result = prime * result + ((multitagResult == null) ? 0 : multitagResult.hashCode());
+        result = prime * result + (isAprilTagPipeline ? 1231 : 1237);
         return result;
     }
 
@@ -217,6 +250,7 @@ public class PhotonPipelineResult
         if (multitagResult == null) {
             if (other.multitagResult != null) return false;
         } else if (!multitagResult.equals(other.multitagResult)) return false;
+        if (isAprilTagPipeline != other.isAprilTagPipeline) return false;
         return true;
     }
 

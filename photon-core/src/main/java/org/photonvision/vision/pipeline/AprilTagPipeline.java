@@ -113,7 +113,7 @@ public class AprilTagPipeline extends CVPipeline<CVPipelineResult, AprilTagPipel
     protected CVPipelineResult process(Frame frame, AprilTagPipelineSettings settings) {
         if (frame.type != FrameThresholdType.GREYSCALE) {
             // We asked for a GREYSCALE frame, but didn't get one -- best we can do is give up.
-            return new CVPipelineResult(frame.sequenceID, 0, 0, List.of(), frame);
+            return new CVPipelineResult(frame.sequenceID, 0, 0, List.of(), frame, List.of(), true);
         }
 
         var detectionResult = detectionPipe.run(frame);
@@ -176,7 +176,7 @@ public class AprilTagPipeline extends CVPipeline<CVPipelineResult, AprilTagPipel
 
         var fps = calculateFPSPipe.run(null).output;
         return new CVPipelineResult(
-                frame.sequenceID, pipeNanosElapsed, fps, targetList, multiTagResult, frame);
+                frame.sequenceID, pipeNanosElapsed, fps, targetList, multiTagResult, frame, List.of(), true);
     }
 
     private static AprilTagPoseEstimate estimatePoseFromField(

@@ -18,6 +18,7 @@
 #pragma once
 
 #include <span>
+#include <stdexcept>
 #include <utility>
 
 #include <wpi/units/time.hpp>
@@ -66,9 +67,15 @@ class PhotonPipelineResult : public PhotonPipelineResult_PhotonStruct {
    * this method will return null. The best target is determined by the target
    * sort mode in the PhotonVision UI.
    *
+   * @throws std::logic_error if this result came from an AprilTag pipeline.
+   *
    * @return The best target of the pipeline result.
    */
   PhotonTrackedTarget GetBestTarget() const {
+    if (isAprilTagPipeline) {
+      throw std::logic_error(
+          "GetBestTarget() is not supported for AprilTag pipelines. Use GetTargets() instead.");
+    }
     if (!HasTargets() && !HAS_WARNED) {
       wpi::util::println(
           "WARNING: This PhotonPipelineResult object has no targets associated "

@@ -95,3 +95,6 @@
   - name: multitagResult
     type: MultiTargetPNPResult
     optional: True
+  - name: isAprilTagPipeline
+    type: bool
+    default: false
