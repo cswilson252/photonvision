@@ -288,7 +288,7 @@ public class PhotonPoseEstimator {
         if (!shouldEstimate(cameraResult)) {
             return Optional.empty();
         }
-        PhotonTrackedTarget bestTarget = cameraResult.getBestTarget();
+        PhotonTrackedTarget bestTarget = cameraResult.getTargets().get(0);
 
         if (bestTarget == null) return Optional.empty();
 

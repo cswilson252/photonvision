@@ -35,8 +35,8 @@ from ..packet import Packet
 
 class PhotonPipelineResultSerde:
     # Message definition md5sum. See photon_packet.adoc for details
-    MESSAGE_VERSION = "fd353b11f3a818e9c5b457c7dc5a8f5c"
-    MESSAGE_FORMAT = "PhotonPipelineMetadata:5231116d7f87ff560e6aa5263d0eee02 metadata;PhotonTrackedTarget:cc6dbb5c5c1e0fa808108019b20863f1 targets[?];optional MultiTargetPNPResult:541096947e9f3ca2d3f425ff7b04aa7b multitagResult;"
+    MESSAGE_VERSION = "6bb0042cd3e491e35c6d2a232bf7fbf0"
+    MESSAGE_FORMAT = "PhotonPipelineMetadata:5231116d7f87ff560e6aa5263d0eee02 metadata;PhotonTrackedTarget:cc6dbb5c5c1e0fa808108019b20863f1 targets[?];optional MultiTargetPNPResult:541096947e9f3ca2d3f425ff7b04aa7b multitagResult;bool isAprilTagPipeline;"
 
     @staticmethod
     def pack(value: "targeting.PhotonPipelineResult") -> "Packet":
@@ -50,6 +50,9 @@ class PhotonPipelineResultSerde:
 
         # multitagResult is optional! it better not be a VLA too
         ret.encodeOptional(value.multitagResult, targeting.MultiTargetPNPResult.photonStruct)
+
+        # isAprilTagPipeline is of intrinsic type bool
+        ret.encodeBoolean(value.isAprilTagPipeline)
         return ret
 
     @staticmethod
@@ -64,6 +67,9 @@ class PhotonPipelineResultSerde:
 
         # multitagResult is optional! it better not be a VLA too
         ret.multitagResult = packet.decodeOptional(targeting.MultiTargetPNPResult.photonStruct)
+
+        # isAprilTagPipeline is of intrinsic type bool
+        ret.isAprilTagPipeline = packet.decodeBoolean()
 
         return ret
 

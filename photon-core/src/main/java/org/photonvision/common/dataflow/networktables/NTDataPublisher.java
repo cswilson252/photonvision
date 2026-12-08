@@ -207,7 +207,8 @@ public class NTDataPublisher implements CVPipelineResultConsumer {
                         NetworkTablesJNI.now() + offsetNanos,
                         NetworkTablesManager.getInstance().getTimeSinceLastPong(),
                         TrackedTarget.simpleFromTrackedTargets(acceptedResult.targets),
-                        acceptedResult.multiTagResult);
+                        acceptedResult.multiTagResult,
+                        acceptedResult.isAprilTagPipeline);
 
         // random guess at size of the array
         ts.resultPublisher.set(simplified, 1024);

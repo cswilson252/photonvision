@@ -37,6 +37,17 @@ public class PhotonPipelineResultProtoTest {
         var unpackedResult = PhotonPipelineResult.proto.unpack(serializedResult);
         assertEquals(result, unpackedResult);
 
+        result =
+                new PhotonPipelineResult(
+                        new PhotonPipelineMetadata(),
+                        List.of(),
+                        Optional.empty(),
+                        true);
+        serializedResult = PhotonPipelineResult.proto.createMessage();
+        PhotonPipelineResult.proto.pack(serializedResult, result);
+        unpackedResult = PhotonPipelineResult.proto.unpack(serializedResult);
+        assertEquals(result, unpackedResult);
+
         // non multitag result
         result =
                 new PhotonPipelineResult(

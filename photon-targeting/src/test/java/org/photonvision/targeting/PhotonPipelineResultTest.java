@@ -19,15 +19,34 @@ package org.photonvision.targeting;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.photonvision.common.dataflow.structures.Packet;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
 
 public class PhotonPipelineResultTest {
+    @Test
+    public void getBestTargetThrowsForAprilTagPipeline() {
+        var result =
+                new PhotonPipelineResult(
+                        new PhotonPipelineMetadata(),
+                        List.of(),
+                        Optional.empty(),
+                        true);
+
+        assertThrows(UnsupportedOperationException.class, result::getBestTarget);
+
+        var packet = new Packet(64);
+        PhotonPipelineResult.photonStruct.pack(packet, result);
+        var unpackedResult = PhotonPipelineResult.photonStruct.unpack(packet);
+        assertEquals(result, unpackedResult);
+    }
+
     @Test
     public void equalityTest() {
         var a = new PhotonPipelineResult();

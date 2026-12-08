@@ -95,6 +95,9 @@ TEST_CASE("PacketTest PhotonPipelineResult", "[packet]") {
   auto b = p.Unpack<decltype(result)>();
   CHECK(result == b);
 
+  result.isAprilTagPipeline = true;
+  CHECK_THROWS_AS(result.GetBestTarget(), std::logic_error);
+
   std::vector<PhotonTrackedTarget> targets{
       PhotonTrackedTarget{
           3.0, -4.0, 9.0, 4.0, 1, -1, -1.0f,
